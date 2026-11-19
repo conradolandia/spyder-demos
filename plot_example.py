@@ -338,7 +338,6 @@ def create_figure(plots, figsize=(12, 5), face_color = "#395979"):
     plt.tight_layout()
     return fig
 
-
 def main():
     create_figure(
         [
@@ -369,8 +368,7 @@ def main():
     )
 
     create_figure(
-        [(generate_surface_plot, "3d")],
-        figsize=(6, 5),
+        [(generate_surface_plot, "3d")], figsize=(6, 5),
     )
 
     create_figure(
@@ -389,12 +387,12 @@ def main():
 
     create_figure(
         [(generate_sphere_plot, "3d")],
-        figsize=(6, 5),
+        figsize=(5, 4),
     )
 
     create_figure(
         [(generate_lorenz_plot, "3d")],
-        figsize=(6, 5),
+        figsize=(5, 4),
     )
 
     plt.show()

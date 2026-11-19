@@ -15,10 +15,10 @@ data = {
     "age": [25, 30, 22, 35],
     "city": ["New York", "London", "Paris", "Tokyo"],
     "join_date": [
-        date(2023, 1, 15),
         date(2022, 5, 20),
-        date(2024, 3, 10),
+        date(2023, 1, 15),
         date(2023, 9, 1),
+        date(2024, 3, 10),
     ],
 }
 

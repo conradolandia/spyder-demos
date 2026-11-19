@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 # Set seed for reproducibility
 np.random.seed(42)
 
+
 # Generate scientific data
 data = {
     "Sample_ID": [f"PLNT_{i:03d}" for i in range(1, 51)],
