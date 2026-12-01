@@ -7,7 +7,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.cm
 import matplotlib.colors
-import mpl_toolkits.mplot3d
+# Disable for now (not used)
+# import mpl_toolkits.mplot3d
 
 plt.style.use("dark_background")
 
