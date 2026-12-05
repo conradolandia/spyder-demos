@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.cm
 import matplotlib.colors
-import mpl_toolkits.mplot3d
+#import mpl_toolkits.mplot3d # disabled until used
 
 plt.style.use("dark_background")
 
@@ -390,10 +390,10 @@ def main():
         figsize=(5, 4),
     )
 
-    create_figure(
-        [(generate_lorenz_plot, "3d")],
-        figsize=(5, 4),
-    )
+    # create_figure(
+    #     [(generate_lorenz_plot, "3d")],
+    #     figsize=(5, 4),
+    # )
 
     plt.show()
 

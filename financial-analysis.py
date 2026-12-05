@@ -30,7 +30,7 @@ def generate_synthetic_prices(
 
 
 def download_prices(
-    symbols: list[str], start: str = "2018-01-01", testing: bool = False
+    symbols: list[str], start: str = "2026-10-01", testing: bool = False
 ) -> np.ndarray:
     """
     Download prices using yfinance.
