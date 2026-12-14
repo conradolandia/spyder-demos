@@ -163,8 +163,8 @@ venv.bak/
 conda-meta/
 
 # Spyder project settings
-.spyderproject
-.spyproject
+#.spyderproject
+#.spyproject
 
 # Rope project settings
 .ropeproject
