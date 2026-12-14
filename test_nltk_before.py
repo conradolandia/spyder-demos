@@ -18,7 +18,7 @@ import random
 
 # Injected by kernprof/spyder-line-profiler
 try:
-    profile
+    profile  # pyright: ignore[reportUndefinedVariable]
 except NameError:
     def profile(func):
         return func

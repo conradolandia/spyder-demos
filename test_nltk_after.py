@@ -5,6 +5,7 @@ Demonstrates the most interesting features of NLTK for NLP processing.
 Requires: pip install nltk
 """
 
+import random
 import nltk
 from nltk.corpus import stopwords, wordnet, gutenberg, movie_reviews
 from nltk.tokenize import word_tokenize, sent_tokenize, RegexpTokenizer
@@ -14,7 +15,6 @@ from nltk.collocations import BigramCollocationFinder
 from nltk.classify import NaiveBayesClassifier
 from nltk.sentiment import SentimentIntensityAnalyzer
 from nltk.text import Text
-import random
 
 # Download required NLTK data
 def download_nltk_data():
@@ -215,7 +215,12 @@ def sentiment_analysis_demo():
     print("-"*60)
     for sentence in sentences:
         scores = sia.polarity_scores(sentence)
-        sentiment = "POSITIVE" if scores['compound'] >= 0.05 else "NEGATIVE" if scores['compound'] <= -0.05 else "NEUTRAL"
+        if scores['compound'] >= 0.05:
+            sentiment = "POSITIVE"
+        if scores['compound'] <= -0.05: 
+            sentiment = "NEGATIVE" 
+        else: 
+            sentiment = "NEUTRAL"
         print(f"Text: {sentence}")
         print(f"  Scores: {scores}")
         print(f"  Sentiment: {sentiment}")
@@ -226,54 +231,54 @@ def classification_demo():
     print("\n" + "="*60)
     print("6. TEXT CLASSIFICATION DEMONSTRATION")
     print("="*60)
-    
+
     print("Loading movie reviews dataset for sentiment classification...")
-    
+
     try:
         documents = [(list(movie_reviews.words(fileid)), category)
                      for category in movie_reviews.categories()
                      for fileid in movie_reviews.fileids(category)]
-        
+
         random.shuffle(documents)
         train_size = int(0.8 * len(documents))
         train_set = documents[:train_size]
         test_set = documents[train_size:train_size+200]
-        
+
         print("Extracting features...")
         all_words = [word.lower() for doc, _ in train_set for word in doc]
         word_freq = FreqDist(all_words)
         most_common = [word for word, _ in word_freq.most_common(2000)]
-        
+
         def document_features(document):
             document_words = set(document)
             features = {}
             for word in most_common:
-                features[f'contains({word})'] = (word in document_words)
+                features[f'contains({word})'] = word in document_words
             return features
-        
+
         train_features = [(document_features(doc), category) for doc, category in train_set]
         test_features = [(document_features(doc), category) for doc, category in test_set]
-        
+
         print(f"Training set size: {len(train_features)}")
         print(f"Test set size: {len(test_features)}")
-        
+
         print("\nTraining Naive Bayes Classifier...")
         classifier = NaiveBayesClassifier.train(train_features)
-        
+
         accuracy_score = nltk.classify.accuracy(classifier, test_features)
         print(f"Accuracy: {accuracy_score:.2%}")
-        
+
         print("\nMost Informative Features:")
         for label, features in classifier.most_informative_features(5):
             print(f"  {label}: {features}")
-        
+
         print("\nTesting on custom examples:")
         custom_examples = [
             "This movie was fantastic! I loved every minute of it.",
             "Terrible film, complete waste of time.",
             "An okay movie, nothing special."
         ]
-        
+
         for text in custom_examples:
             tokens = word_tokenize(text.lower())
             features = document_features(tokens)
@@ -282,7 +287,7 @@ def classification_demo():
             confidence = prob_dist.prob(prediction)
             print(f"  '{text}'")
             print(f"    Prediction: {prediction} (confidence: {confidence:.2%})")
-        
+
     except LookupError:
         print("Movie reviews dataset not available. Skipping classification demo.")
 
@@ -291,19 +296,19 @@ def text_concordance_demo():
     print("\n" + "="*60)
     print("7. TEXT CONCORDANCE & SIMILARITY DEMONSTRATION")
     print("="*60)
-    
+
     try:
         text = Text(gutenberg.words('shakespeare-hamlet.txt'))
-        
+
         print("Concordance for 'ghost':")
         text.concordance('ghost', lines=5)
-        
+
         print("\nWords similar to 'ghost':")
         text.similar('ghost')
-        
+
         print("\nCommon contexts for 'ghost':")
         text.common_contexts(['ghost'])
-        
+
     except LookupError:
         print("Gutenberg corpus not available. Skipping text concordance demo.")
 
@@ -312,20 +317,20 @@ def collocations_demo():
     print("\n" + "="*60)
     print("8. COLLOCATIONS DEMONSTRATION")
     print("="*60)
-    
+
     sample_text = """
     Artificial intelligence is transforming the world. 
     Machine learning and deep learning are subsets of artificial intelligence.
     Natural language processing is an important area of artificial intelligence.
     Data science and machine learning are closely related fields.
     """
-    
+
     words = word_tokenize(sample_text.lower())
     words = [word for word in words if word.isalpha()]
-    
+
     bigram_finder = BigramCollocationFinder.from_words(words)
     bigram_finder.apply_freq_filter(1)
-    
+
     print("Bigram Collocations (by frequency):")
     for bigram, freq in bigram_finder.ngram_fd.most_common(10):
         print(f"  {bigram[0]} {bigram[1]}: {freq}")
@@ -335,7 +340,7 @@ def main():
     print("NLTK Comprehensive Demonstration")
     print("This demo will showcase the most interesting features of NLTK")
     print("="*60)
-    
+
     print("\nChecking for required NLTK resources...")
     download_nltk_data()
     print("All required resources are available!")
@@ -350,14 +355,14 @@ def main():
         text_concordance_demo,
         collocations_demo
     ]
-    
+
     for demo in demonstrations:
         try:
             demo()
         except Exception as e:
             print(f"Error in {demo.__name__}: {e}")
             print("Continuing with next demonstration...")
-    
+
     print("\n" + "="*60)
     print("NLTK Demonstration Complete!")
     print("="*60)

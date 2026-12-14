@@ -54,6 +54,7 @@ def download_prices(
         prices = prices.dropna()
         if prices.shape[0] < 2:
             raise RuntimeError("Too few observations")
+        print(f"Data available. Prices for the selected symbols [{symbols}]:\n{prices.values}")
         return prices.values
     except Exception:
         print("Can't download data!")
@@ -167,6 +168,7 @@ class MarkowitzPortfolio:
         A = ones @ inv_cov @ ones
         B = ones @ inv_cov @ self.mean_ret
         C = self.mean_ret @ inv_cov @ self.mean_ret
+        print(f"Markowitz constants: {float(A)}, {float(B)}, {float(C)}")
         return float(A), float(B), float(C)
 
     def efficient_frontier(

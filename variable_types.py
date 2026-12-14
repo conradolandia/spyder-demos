@@ -1,8 +1,11 @@
 import numpy as np
 import pandas as pd
 import polars as pl
+from datetime import date, datetime
+import serial
+import pydoc
 
-# NUMERIC TYPES
+#%% NUMERIC TYPES
 # -------------
 
 
@@ -19,7 +22,7 @@ c = 3 + 4j
 print(f"Complex: {c}, Type: {type(c)}")
 
 
-# SEQUENCE TYPES
+#%% SEQUENCE TYPES
 # -------------
 
 # String (str) - sequence of characters
@@ -39,7 +42,7 @@ r = range(5)  # 0, 1, 2, 3, 4
 print(f"Range: {r}, Type: {type(r)}")
 
 
-# MAPPING TYPE
+#%% MAPPING TYPE
 # ------------
 
 # Dictionary (dict) - key-value pairs
@@ -47,7 +50,7 @@ d = {"name": "Python", "version": 3.10, "is_fun": True}
 print(f"Dictionary: {d}, Type: {type(d)}")
 
 
-# SET TYPES
+#%% SET TYPES
 # ---------
 
 # Set - unordered collection of unique items
@@ -59,7 +62,7 @@ fs = frozenset([1, 2, 3, 4, 5])
 print(f"Frozen Set: {fs}, Type: {type(fs)}")
 
 
-# BOOLEAN TYPE
+#%% BOOLEAN TYPE
 # -----------
 
 # Boolean (bool) - True or False
@@ -69,7 +72,7 @@ print(f"Boolean True: {plots}, Type: {type(plots)}")
 print(f"Boolean False: {equations}, Type: {type(equations)}")
 
 
-# BINARY TYPES
+#%% BINARY TYPES
 # -----------
 
 # Bytes - immutable sequence of bytes
@@ -81,11 +84,11 @@ string_bytearray = bytearray(b"hello")
 print(f"Bytearray: {string_bytearray}, Type: {type(string_bytearray)}")
 
 # Memoryview - memory view of an object
-mem_map = memoryview(string_bytes)
-print(f"Memoryview: {mem_map}, Type: {type(mem_map)}")
+#mem_map = memoryview(string_bytes)
+#print(f"Memoryview: {mem_map}, Type: {type(mem_map)}")
 
 
-# DATAFRAME TYPES
+#%% DATAFRAME TYPES
 # ---------------
 
 with np.load("jacksboro_fault_dem.npz") as dem:
@@ -110,3 +113,10 @@ print(f"Pandas DataFrame: shape={df_pandas.shape}, Type: {type(df_pandas)}")
 
 df_polars = pl.DataFrame(dem_table)
 print(f"Polars DataFrame: shape={df_polars.shape}, Type: {type(df_polars)}")
+
+#%% DATE TYPE
+CURRENT_DATE = datetime.now()
+ANY_DATE = date(2016, 5, 10)
+
+#%% LARGE STRING (DOCSTRING)
+Docstring = pydoc.render_doc(serial, renderer=pydoc.plaintext)
